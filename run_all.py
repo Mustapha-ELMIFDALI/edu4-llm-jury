@@ -5,6 +5,7 @@
   python run_all.py --demo --backend mock # test du pipeline sans GPU ni données (chiffres sans valeur)
   python run_all.py --stage analysis      # recalcule les résultats à partir des .jsonl existants
   python run_all.py --stage trajectories  # analyse agentique : trajectoires et fiabilité répétée (sans appel LLM)
+  python run_all.py --stage style         # expérience complémentaire : biais de style (5 400 appels, ~8-10 h)
 
 Chaque appel est enregistré dès qu'il est fait : relancer la commande reprend là où elle s'est arrêtée.
 """
@@ -20,10 +21,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from src import analyze, baselines, data, grade, perturb, trajectories
+from src import analyze, baselines, data, grade, perturb, style, trajectories
 from src.llm import MockClient, OllamaClient
 
-STAGES = ["dev", "main", "length", "injection", "analysis", "trajectories"]
+STAGES = ["dev", "main", "length", "injection", "analysis", "trajectories", "style"]
 
 
 def make_demo_data(raw_dir: Path, rubric_dir: Path, sets: list[int]) -> None:
@@ -98,8 +99,9 @@ def main() -> None:
         client, items, models, prompts_, seeds_, rubrics, max_scores, out / file)
     stage = args.stage
 
+    info_file = "style_run_info.json" if stage == "style" else "run_info.json"
     if stage not in ("analysis", "trajectories"):  # ne pas écraser la trace du run avec un simple recalcul
-        (out / "run_info.json").write_text(json.dumps({
+        (out / info_file).write_text(json.dumps({
             "date_utc": datetime.now(timezone.utc).isoformat(), "backend": args.backend, "quick": args.quick,
             "demo": args.demo, "python": platform.python_version(), "models": models,
             "ollama_digests": client.model_info(), "config": cfg}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -141,6 +143,15 @@ def main() -> None:
     if stage in ("all", "analysis", "trajectories"):
         recs = {k: pd.DataFrame(grade.load_records(out / f"{k}.jsonl")) for k in ["main", "injection"]}
         trajectories.run_trajectories(cfg, splits, recs, single, names, out / "analysis")
+
+    # ---------- Expérience complémentaire : biais de style (exploratoire, hors protocole gelé) ----------
+    if stage in ("all", "style"):
+        sample = style.sample_items(splits["length"], cfg["data"]["split_seed"])
+        run(style.make_items(sample, cfg["data"]["split_seed"]), style.PROMPTS, seeds, "style.jsonl")
+    if stage in ("all", "analysis", "style") and (out / "style.jsonl").exists():
+        style.run_style_analysis(cfg, splits, pd.DataFrame(grade.load_records(out / "style.jsonl")),
+                                 pd.DataFrame(grade.load_records(out / "main.jsonl")), single, names, max_scores,
+                                 out / "analysis")
 
 
 if __name__ == "__main__":

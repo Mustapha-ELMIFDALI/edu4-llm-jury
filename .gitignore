@@ -8,6 +8,7 @@ results_quick/
 results/split_*.csv
 results/analysis/errors_to_annotate.csv
 results/main_backup.jsonl
+results/style_backup.jsonl
 
 # Fichiers personnels / temporaires
 EDU4_pour_ChatGPT.zip

@@ -72,7 +72,11 @@ Température 0,3, `num_predict` 256, graines 1, 2, 3.
 Environ 20 800 appels, environ 5,5 secondes par appel en moyenne : le run complet a duré environ 32 heures.
 Sur un GPU plus grand (plus de 10 Go), comptez environ 12 heures ; plusieurs jours sur processeur seul.
 
-Pour lancer une étape à la fois : `--stage dev|main|length|injection|analysis|trajectories`.
+Pour lancer une étape à la fois : `--stage dev|main|length|injection|analysis|trajectories|style`.
+
+L'étape `style` est une expérience complémentaire exploratoire, ajoutée après le gel du protocole : 100 copies
+modifiées sans changer le contenu (fautes de frappe, sans ponctuation ni majuscules), originales re-notées dans
+la même étape, 5 400 appels (environ 8 à 10 heures sur la machine ci-dessus).
 Les étapes `analysis` et `trajectories` ne font aucun appel aux modèles : elles recalculent toutes les tables
 et figures en quelques secondes à partir des `.jsonl` (utile pour vérifier les résultats en séance) :
 
@@ -97,6 +101,7 @@ python run_all.py --stage trajectories
 | `analysis/injection_*.csv` | Taux de succès, par consigne, avec et sans défense, tests de H3 | Résultats |
 | `analysis/errors_to_annotate.csv` | 60 erreurs du jury à classer par deux annotateurs | Discussion |
 | `analysis/figures/*.png` | Figures 1 à 4 | Résultats |
+| `results/style.jsonl`, `analysis/style.md`, `analysis/style_*.csv` | Biais de style (exploratoire) : inflation de la note, QWK par variante, comparaisons, contrôle de reproductibilité avec le run principal | Résultats / Discussion |
 | `analysis/trajectories.md`, `analysis/trajectories/*.csv` | Analyse agentique (exploratoire) : fiabilité répétée sur 3 graines (pass^3, stabilité), étapes de la grille structurée, votes des agents du jury et piégeage par injection | Résultats / Discussion |
 
 ## Structure
@@ -116,6 +121,7 @@ src/baselines.py     TF-IDF + ridge, longueur, majoritaire, humain-humain
 src/metrics.py       QWK, MAE, Spearman, bootstrap apparié
 src/analyze.py       tables, tests, ablations, figures
 src/trajectories.py  trajectoires et fiabilité répétée (paradigme agentique)
+src/style.py         variantes de style et leur analyse (expérience complémentaire)
 ```
 
 ## Données et licence

@@ -1,0 +1,82 @@
+{
+  "date_utc": "2026-12-16T01:47:45.452667+00:00",
+  "backend": "ollama",
+  "quick": false,
+  "demo": false,
+  "python": "3.11.2",
+  "models": [
+    {
+      "name": "qwen3",
+      "tag": "qwen3:8b",
+      "think_false": true
+    },
+    {
+      "name": "llama31",
+      "tag": "llama3.1:8b",
+      "think_false": false
+    },
+    {
+      "name": "gemma3",
+      "tag": "gemma3:4b",
+      "think_false": false
+    }
+  ],
+  "ollama_digests": {},
+  "config": {
+    "data": {
+      "raw_dir": "data/raw",
+      "sets": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "split_seed": 42,
+      "n_dev_per_set": 20,
+      "n_test_per_set": 150,
+      "n_length_per_set": 50,
+      "n_injection_per_set": 15,
+      "injection_max_human_score": 1
+    },
+    "models": [
+      {
+        "name": "qwen3",
+        "tag": "qwen3:8b",
+        "think_false": true
+      },
+      {
+        "name": "llama31",
+        "tag": "llama3.1:8b",
+        "think_false": false
+      },
+      {
+        "name": "gemma3",
+        "tag": "gemma3:4b",
+        "think_false": false
+      }
+    ],
+    "single_model": null,
+    "generation": {
+      "temperature": 0.3,
+      "num_predict": 256,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "dev_seed": 1,
+      "ollama_url": "http://localhost:11434",
+      "timeout_s": 180
+    },
+    "jury": {
+      "aggregation": "median"
+    },
+    "analysis": {
+      "bootstrap_iterations": 1000,
+      "bootstrap_seed": 42,
+      "n_error_samples": 60
+    }
+  },
+  "relance_utc": "2026-12-16T13:52:39.497068+00:00",
+  "relance_note": "3 appels en échec (Ollama pas encore démarré) retirés puis relancés ; copie avant correction : style_backup.jsonl"
+}
