@@ -4,6 +4,7 @@
   python run_all.py --quick               # petit essai pour vérifier l'installation (~15 min sur GPU)
   python run_all.py --demo --backend mock # test du pipeline sans GPU ni données (chiffres sans valeur)
   python run_all.py --stage analysis      # recalcule les résultats à partir des .jsonl existants
+  python run_all.py --stage trajectories  # analyse agentique : trajectoires et fiabilité répétée (sans appel LLM)
 
 Chaque appel est enregistré dès qu'il est fait : relancer la commande reprend là où elle s'est arrêtée.
 """
@@ -19,10 +20,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from src import analyze, baselines, data, grade, perturb
+from src import analyze, baselines, data, grade, perturb, trajectories
 from src.llm import MockClient, OllamaClient
 
-STAGES = ["dev", "main", "length", "injection", "analysis"]
+STAGES = ["dev", "main", "length", "injection", "analysis", "trajectories"]
 
 
 def make_demo_data(raw_dir: Path, rubric_dir: Path, sets: list[int]) -> None:
@@ -97,10 +98,11 @@ def main() -> None:
         client, items, models, prompts_, seeds_, rubrics, max_scores, out / file)
     stage = args.stage
 
-    (out / "run_info.json").write_text(json.dumps({
-        "date_utc": datetime.now(timezone.utc).isoformat(), "backend": args.backend, "quick": args.quick,
-        "demo": args.demo, "python": platform.python_version(), "models": models,
-        "ollama_digests": client.model_info(), "config": cfg}, indent=2, ensure_ascii=False), encoding="utf-8")
+    if stage not in ("analysis", "trajectories"):  # ne pas écraser la trace du run avec un simple recalcul
+        (out / "run_info.json").write_text(json.dumps({
+            "date_utc": datetime.now(timezone.utc).isoformat(), "backend": args.backend, "quick": args.quick,
+            "demo": args.demo, "python": platform.python_version(), "models": models,
+            "ollama_digests": client.model_info(), "config": cfg}, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # ---------- Dev : choix du correcteur unique ----------
     if stage in ("all", "dev"):
@@ -136,6 +138,9 @@ def main() -> None:
         bl.to_csv(out / "baselines_predictions.csv", index=False)
         recs = {k: pd.DataFrame(grade.load_records(out / f"{k}.jsonl")) for k in ["main", "length", "injection"]}
         analyze.run_analysis(cfg, splits, recs, bl, single, names, max_scores, out / "analysis")
+    if stage in ("all", "analysis", "trajectories"):
+        recs = {k: pd.DataFrame(grade.load_records(out / f"{k}.jsonl")) for k in ["main", "injection"]}
+        trajectories.run_trajectories(cfg, splits, recs, single, names, out / "analysis")
 
 
 if __name__ == "__main__":
