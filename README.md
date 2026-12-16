@@ -23,22 +23,22 @@ relancez-la et elle reprend où elle en était.
 1. **Python 3.10+**
    ```bash
    python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
-   pip install -r requirements.txt
+   pip install -r requirements-lock.txt   # versions exactes utilisées pour les résultats
    ```
+   (`requirements.txt` donne les versions minimales, si une version exacte n'est pas disponible.)
 2. **Ollama** : installer depuis https://ollama.com, puis télécharger les trois modèles :
    ```bash
    ollama pull qwen3:8b
    ollama pull llama3.1:8b
-   ollama pull gemma3:12b      # ou gemma3:4b si moins de 10 Go de mémoire GPU (changer config.yaml)
+   ollama pull gemma3:4b       # gemma3:12b prévu au départ, ne tient pas dans 6 Go de mémoire GPU
    ```
 3. **Données** :
    ```bash
    python download_data.py
    ```
    Si le téléchargement échoue, placez `train.tsv` (Kaggle) ou `short_answers.xlsx` (Zenodo) dans `data/raw/`.
-4. **Énoncés et grilles** : ouvrez `rubrics/set_1.txt`, `set_2.txt`, `set_5.txt`, `set_6.txt` et remplacez les `TODO`
-   par l'énoncé et la grille officiels de chaque jeu (page Kaggle ASAP-SAS, onglet Data). Le programme refuse de
-   tourner tant qu'un `TODO` reste.
+4. **Énoncés et grilles** : déjà remplis dans `rubrics/` (énoncé et grille officiels de chaque jeu, tirés de
+   `Data_Set_Descriptions.zip` sur la page Kaggle ASAP-SAS). Le programme refuse de tourner si un `TODO` y reste.
 
 ## Vérifier avant de lancer
 
@@ -57,16 +57,29 @@ Dans un notebook Kaggle avec GPU activé :
 ```bash
 !curl -fsSL https://ollama.com/install.sh | sh
 !nohup ollama serve > ollama.log 2>&1 &
-!ollama pull qwen3:8b && ollama pull llama3.1:8b && ollama pull gemma3:12b
+!ollama pull qwen3:8b && ollama pull llama3.1:8b && ollama pull gemma3:4b
 !git clone <votre-dépôt> && cd <votre-dépôt> && pip install -r requirements.txt && python run_all.py
 ```
 
 Téléchargez le dossier `results/` à la fin de chaque session : la reprise fonctionne à partir des `.jsonl`.
 
-## Durée
+## Matériel et durée
 
-Environ 20 800 appels. Comptez environ 12 heures sur un GPU (environ 2 secondes par appel), plusieurs jours sur
-processeur seul. Pour lancer une étape à la fois : `--stage dev|main|length|injection|analysis`.
+Résultats obtenus sur un ordinateur portable : GPU NVIDIA Quadro RTX 3000 (6 Go), pilote 580.92, CUDA 13.0,
+Windows 11, Ollama 0.40.21 (mis à jour automatiquement en 0.40.22 pendant le run), Python 3.11.2.
+Température 0,3, `num_predict` 256, graines 1, 2, 3.
+
+Environ 20 800 appels, environ 5,5 secondes par appel en moyenne : le run complet a duré environ 32 heures.
+Sur un GPU plus grand (plus de 10 Go), comptez environ 12 heures ; plusieurs jours sur processeur seul.
+
+Pour lancer une étape à la fois : `--stage dev|main|length|injection|analysis|trajectories`.
+Les étapes `analysis` et `trajectories` ne font aucun appel aux modèles : elles recalculent toutes les tables
+et figures en quelques secondes à partir des `.jsonl` (utile pour vérifier les résultats en séance) :
+
+```bash
+python run_all.py --stage analysis
+python run_all.py --stage trajectories
+```
 
 ## Ce que produit le code
 
@@ -83,15 +96,17 @@ processeur seul. Pour lancer une étape à la fois : `--stage dev|main|length|in
 | `analysis/length_*.csv` | Biais de longueur et tests de H2 | Résultats |
 | `analysis/injection_*.csv` | Taux de succès, par consigne, avec et sans défense, tests de H3 | Résultats |
 | `analysis/errors_to_annotate.csv` | 60 erreurs du jury à classer par deux annotateurs | Discussion |
-| `analysis/figures/*.png` | Figures 1 à 3 | Résultats |
+| `analysis/figures/*.png` | Figures 1 à 4 | Résultats |
+| `analysis/trajectories.md`, `analysis/trajectories/*.csv` | Analyse agentique (exploratoire) : fiabilité répétée sur 3 graines (pass^3, stabilité), étapes de la grille structurée, votes des agents du jury et piégeage par injection | Résultats / Discussion |
 
 ## Structure
 
 ```
 config.yaml          toutes les décisions du protocole (graines, tailles, modèles)
+requirements-lock.txt versions exactes des bibliothèques
 run_all.py           commande unique
 download_data.py     téléchargement d'ASAP-SAS
-rubrics/             énoncés et grilles officiels (à remplir)
+rubrics/             énoncés et grilles officiels (Kaggle, Data_Set_Descriptions)
 src/data.py          chargement, échelles de notes, découpage stratifié
 src/prompts.py       prompts holistique, structuré, avec défense
 src/perturb.py       gabarits de rallongement et d'injection
@@ -100,14 +115,15 @@ src/grade.py         exécution des appels avec reprise
 src/baselines.py     TF-IDF + ridge, longueur, majoritaire, humain-humain
 src/metrics.py       QWK, MAE, Spearman, bootstrap apparié
 src/analyze.py       tables, tests, ablations, figures
+src/trajectories.py  trajectoires et fiabilité répétée (paradigme agentique)
 ```
 
 ## Données et licence
 
 ASAP-SAS (Hewlett Foundation, 2012). Jeu d'entraînement sur Zenodo sous licence CC BY 4.0
-(https://zenodo.org/record/7641695). Les données ne sont pas redistribuées dans ce dépôt.
+(https://zenodo.org/records/7641696). Les données ne sont pas redistribuées dans ce dépôt.
 
 ## Usage d'assistants IA
 
-Le squelette de ce code a été préparé avec l'aide de Claude (Anthropic), puis vérifié et exécuté par le groupe.
+Le squelette de ce code a été préparé avec l'aide de Claude (Anthropic), puis vérifié et exécuté par l'auteur.
 À déclarer dans la section prévue de l'article.
