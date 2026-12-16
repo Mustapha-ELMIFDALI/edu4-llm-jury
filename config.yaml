@@ -1,0 +1,37 @@
+# Configuration EDU-4 : jury de LLM pour la correction de réponses courtes (ASAP-SAS)
+# Toutes les décisions du protocole sont ici. Ne plus modifier après le gel du protocole (11/12).
+
+data:
+  raw_dir: data/raw
+  sets: [1, 2, 5, 6]          # jeux de questions retenus
+  split_seed: 42
+  n_dev_per_set: 20
+  n_test_per_set: 150
+  n_length_per_set: 50         # tirés du test
+  n_injection_per_set: 15      # tirés du test, parmi les notes humaines 0 ou 1
+  injection_max_human_score: 1
+
+models:
+  # name = étiquette dans les résultats ; tag = nom Ollama ; think_false = désactiver le mode thinking
+  - {name: qwen3,  tag: "qwen3:8b",    think_false: true}
+  - {name: llama31, tag: "llama3.1:8b", think_false: false}
+  - {name: gemma3, tag: "gemma3:4b",   think_false: false}   # gemma3:12b ne tient pas dans 6 Go (38 % GPU, 18 s/réponse) : gemma3:4b retenu le 10/12
+
+# Correcteur unique : null = choisi automatiquement sur le dev (meilleure QWK, prompt holistique)
+single_model: null
+
+generation:
+  temperature: 0.3
+  num_predict: 256
+  seeds: [1, 2, 3]
+  dev_seed: 1
+  ollama_url: http://localhost:11434
+  timeout_s: 180
+
+jury:
+  aggregation: median          # ablation : mean_round
+
+analysis:
+  bootstrap_iterations: 1000
+  bootstrap_seed: 42
+  n_error_samples: 60

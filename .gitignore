@@ -1,0 +1,19 @@
+# Données (non redistribuées : utiliser download_data.py)
+data/
+demo/
+results_demo/
+results_quick/
+
+# Fichiers contenant le texte des copies d'élèves
+results/split_*.csv
+results/analysis/errors_to_annotate.csv
+results/main_backup.jsonl
+
+# Fichiers personnels / temporaires
+EDU4_pour_ChatGPT.zip
+LIRE_EN_PREMIER_pour_ChatGPT.md
+.venv/
+venv/
+__pycache__/
+*.pyc
+.claude/
