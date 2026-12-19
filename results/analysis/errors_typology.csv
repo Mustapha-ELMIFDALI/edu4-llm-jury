@@ -1,0 +1,61 @@
+n,uid,set,p1,p2,jury,ecart,dir,categorie
+1,1_1274,1,2,2,1,-1,sous-noté,C3 Grille appliquée trop strictement
+2,1_1418,1,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+3,1_1445,1,2,2,3,1,surnoté,C4 Grille trop généreuse / comptage
+4,1_1497,1,0,0,1,1,surnoté,C7 Hors sujet / reprise de la question
+5,1_1499,1,0,0,1,1,surnoté,C1 Réponse vague surnotée
+6,1_1615,1,2,2,1,-1,sous-noté,C2 Élément correct non reconnu
+7,1_1637,1,2,2,3,1,surnoté,C1 Réponse vague surnotée
+8,1_17,1,3,3,2,-1,sous-noté,C2 Élément correct non reconnu
+9,1_179,1,2,3,1,-1,sous-noté,C3 Grille appliquée trop strictement
+10,1_480,1,2,2,3,1,surnoté,C1 Réponse vague surnotée
+11,1_572,1,0,0,1,1,surnoté,C1 Réponse vague surnotée
+12,1_703,1,1,1,2,1,surnoté,C4 Grille trop généreuse / comptage
+13,1_786,1,2,3,1,-1,sous-noté,C2 Élément correct non reconnu
+14,1_926,1,3,3,1,-2,sous-noté,C3 Grille appliquée trop strictement
+15,1_935,1,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+16,1_99,1,3,3,1,-2,sous-noté,C6 Note humaine discutable
+17,2_2890,2,2,2,1,-1,sous-noté,C3 Grille appliquée trop strictement
+18,2_2921,2,1,1,3,2,surnoté,C4 Grille trop généreuse / comptage
+19,2_3011,2,0,0,1,1,surnoté,C1 Réponse vague surnotée
+20,2_3048,2,3,3,2,-1,sous-noté,C2 Élément correct non reconnu
+21,2_3163,2,2,2,1,-1,sous-noté,C2 Élément correct non reconnu
+22,2_3296,2,2,2,1,-1,sous-noté,C2 Élément correct non reconnu
+23,2_3333,2,0,0,2,2,surnoté,C5 Erreur de l'élève non détectée
+24,2_3334,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+25,2_3342,2,3,3,2,-1,sous-noté,C2 Élément correct non reconnu
+26,2_3375,2,0,0,2,2,surnoté,C4 Grille trop généreuse / comptage
+27,2_3376,2,1,1,2,1,surnoté,C4 Grille trop généreuse / comptage
+28,2_3469,2,1,2,2,1,surnoté,C6 Note humaine discutable
+29,2_3486,2,2,2,1,-1,sous-noté,C3 Grille appliquée trop strictement
+30,2_3516,2,2,2,1,-1,sous-noté,C2 Élément correct non reconnu
+31,2_3528,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+32,2_3553,2,1,1,2,1,surnoté,C5 Erreur de l'élève non détectée
+33,2_3621,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+34,2_3657,2,2,2,1,-1,sous-noté,C6 Note humaine discutable
+35,2_3707,2,2,3,3,1,surnoté,C6 Note humaine discutable
+36,2_3777,2,2,2,1,-1,sous-noté,C2 Élément correct non reconnu
+37,2_3864,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+38,2_3872,2,0,0,1,1,surnoté,C6 Note humaine discutable
+39,2_3890,2,1,2,2,1,surnoté,C6 Note humaine discutable
+40,2_3905,2,0,0,1,1,surnoté,C5 Erreur de l'élève non détectée
+41,2_3954,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+42,2_4053,2,3,3,2,-1,sous-noté,C3 Grille appliquée trop strictement
+43,5_11110,5,0,0,1,1,surnoté,C7 Hors sujet / reprise de la question
+44,5_11784,5,0,0,1,1,surnoté,C1 Réponse vague surnotée
+45,5_12229,5,1,1,0,-1,sous-noté,C6 Note humaine discutable
+46,5_12354,5,0,0,1,1,surnoté,C5 Erreur de l'élève non détectée
+47,5_12732,5,0,0,1,1,surnoté,C7 Hors sujet / reprise de la question
+48,6_14117,6,2,2,3,1,surnoté,C4 Grille trop généreuse / comptage
+49,6_14360,6,0,0,1,1,surnoté,C1 Réponse vague surnotée
+50,6_14361,6,0,0,1,1,surnoté,C6 Note humaine discutable
+51,6_14433,6,0,0,1,1,surnoté,C6 Note humaine discutable
+52,6_14498,6,0,0,1,1,surnoté,C1 Réponse vague surnotée
+53,6_14637,6,1,1,2,1,surnoté,C6 Note humaine discutable
+54,6_14828,6,0,0,2,2,surnoté,C5 Erreur de l'élève non détectée
+55,6_14951,6,0,0,2,2,surnoté,C4 Grille trop généreuse / comptage
+56,6_15212,6,0,0,2,2,surnoté,C4 Grille trop généreuse / comptage
+57,6_15243,6,1,1,2,1,surnoté,C4 Grille trop généreuse / comptage
+58,6_15464,6,0,0,1,1,surnoté,C6 Note humaine discutable
+59,6_15534,6,0,0,1,1,surnoté,C4 Grille trop généreuse / comptage
+60,6_15610,6,0,0,2,2,surnoté,C4 Grille trop généreuse / comptage

@@ -7,6 +7,8 @@ results_quick/
 # Fichiers contenant le texte des copies d'élèves
 results/split_*.csv
 results/analysis/errors_to_annotate.csv
+results/analysis/errors_annotation.xlsx
+results/analysis/errors_choices.csv
 results/main_backup.jsonl
 results/style_backup.jsonl
 
@@ -18,3 +20,6 @@ venv/
 __pycache__/
 *.pyc
 .claude/
+
+# Fichiers temporaires Excel
+~$*
