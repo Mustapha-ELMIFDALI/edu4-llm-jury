@@ -23,3 +23,8 @@ __pycache__/
 
 # Fichiers temporaires Excel
 ~$*
+
+# Outils de fabrication de l article (non publiés)
+paper/make_article.js
+paper/make_figures_en.py
+paper/article.tex
