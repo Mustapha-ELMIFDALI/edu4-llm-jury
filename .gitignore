@@ -31,3 +31,10 @@ paper/*.tex
 presentation/*.js
 presentation/*.py
 node_modules/
+presentation/assets/
+presentation/*.ps1
+presentation/draft*.pptx
+*_code.zip
+results/analysis/errors_analysis_60.csv
+presentation/
+paper/
