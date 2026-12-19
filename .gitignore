@@ -24,7 +24,10 @@ __pycache__/
 # Fichiers temporaires Excel
 ~$*
 
-# Outils de fabrication de l article (non publiés)
-paper/make_article.js
-paper/make_figures_en.py
-paper/article.tex
+# Outils de fabrication de l'article et de la présentation (non publiés)
+paper/*.js
+paper/*.py
+paper/*.tex
+presentation/*.js
+presentation/*.py
+node_modules/
